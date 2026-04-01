@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ministry of Coffee Affairs - Your New Favorite Coffee Spot in Madhapur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --cream: #F5F1E8;
+            --coffee-dark: #6F4E37;
+            --coffee-light: #8B6F47;
+            --black: #1A1A1A;
+            --gold: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--black);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(111, 78, 55, 0.95) 0%, rgba(139, 111, 71, 0.9) 100%);
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(245, 241, 232, 0.95);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(111, 78, 55, 0.15);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: var(--coffee-dark);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            border: 2px solid var(--coffee-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--coffee-light);
+            border-color: var(--coffee-light);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(111, 78, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--coffee-dark);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            border: 2px solid var(--coffee-dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--coffee-dark);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .sticky-cta {
+            position: fixed;
+            bottom: -100px;
+            left: 0;
+            right: 0;
+            background: var(--coffee-dark);
+            padding: 16px 20px;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+            transition: bottom 0.4s ease;
+            z-index: 999;
+        }
+
+        .sticky-cta.show {
+            bottom: 0;
+        }
+
+        .star-rating {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .badge {
+            background: var(--gold);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .checkmark {
+            color: var(--coffee-dark);
+            font-weight: 700;
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .gallery-item {
+            background: linear-gradient(135deg, var(--coffee-light) 0%, var(--coffee-dark) 100%);
+            border-radius: 16px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 0;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--coffee-dark);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--coffee-light);
+            margin-bottom: 48px;
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 36px;
+            }
+            .section-subtitle {
+                font-size: 18px;
+            }
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, rgba(111, 78, 55, 0.1) 0%, rgba(139, 111, 71, 0.1) 100%);
+            border-radius: 16px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--coffee-light);
+        }
+
+        .kuse-branding {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--coffee-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .kuse-branding:hover {
+            color: var(--coffee-dark);
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(111, 78, 55, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--coffee-light) 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-card:hover {
+            box-shadow: 0 8px 30px rgba(111, 78, 55, 0.15);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-coffee-light/10" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">☕</span>
+                <span class="font-bold text-xl" style="color: var(--coffee-dark);">Ministry of Coffee Affairs</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#menu" class="text-sm font-medium hover:text-coffee-dark transition-colors" style="color: var(--coffee-light);">Menu</a>
+                <a href="#reviews" class="text-sm font-medium hover:text-coffee-dark transition-colors" style="color: var(--coffee-light);">Reviews</a>
+                <a href="#location" class="text-sm font-medium hover:text-coffee-dark transition-colors" style="color: var(--coffee-light);">Location</a>
+                <a href="#location" class="btn-primary" style="padding: 10px 24px; font-size: 14px;">Visit Us</a>
+            </div>
+            <button class="md:hidden text-2xl" style="color: var(--coffee-dark);" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 bg-black/50 z-40 hidden" id="mobileMenu">
+        <div class="fixed right-0 top-0 bottom-0 w-64 bg-cream p-6 shadow-2xl">
+            <button class="text-2xl mb-8" style="color: var(--coffee-dark);" id="closeMobileMenu">✕</button>
+            <div class="flex flex-col gap-6">
+                <a href="#menu" class="text-lg font-medium hover:text-coffee-dark transition-colors" style="color: var(--coffee-light);">Menu</a>
+                <a href="#reviews" class="text-lg font-medium hover:text-coffee-dark transition-colors" style="color: var(--coffee-light);">Reviews</a>
+                <a href="#location" class="text-lg font-medium hover:text-coffee-dark transition-colors" style="color: var(--coffee-light);">Location</a>
+                <a href="#location" class="btn-primary">Visit Us</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden" style="margin-top: 72px;">
+        <div class="absolute inset-0 hero-gradient"></div>
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">Your New Favorite<br>Coffee Spot in Madhapur</h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-12 font-light">Cozy vibes, handcrafted coffee, and food worth coming back for</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#location" class="btn-primary" style="background: white; color: var(--coffee-dark); border-color: white;">Visit Us</a>
+                    <a href="#menu" class="btn-secondary" style="color: white; border-color: white;">View Menu</a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/60 animate-bounce">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="py-20 px-6 bg-white" id="reviews">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="section-title">What Our Guests Say</h2>
+                <p class="section-subtitle">Real experiences from real coffee lovers</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover bg-cream p-8 rounded-2xl fade-in">
+                    <div class="star-rating mb-4">★★★★★</div>
+                    <p class="text-base mb-4 leading-relaxed" style="color: var(--coffee-dark);">"Absolutely loved this place! The vibe is amazing — cozy, photogenic and perfect for long conversations."</p>
+                    <p class="text-sm font-semibold" style="color: var(--coffee-light);">— Priya S.</p>
+                </div>
+                <div class="card-hover bg-cream p-8 rounded-2xl fade-in" style="transition-delay: 0.1s;">
+                    <div class="star-rating mb-4">★★★★★</div>
+                    <p class="text-base mb-4 leading-relaxed" style="color: var(--coffee-dark);">"Their cappuccino is a masterclass — smooth, creamy, and perfectly balanced."</p>
+                    <p class="text-sm font-semibold" style="color: var(--coffee-light);">— Rahul M.</p>
+                </div>
+                <div class="card-hover bg-cream p-8 rounded-2xl fade-in" style="transition-delay: 0.2s;">
+                    <div class="star-rating mb-4">★★★★★</div>
+                    <p class="text-base mb-4 leading-relaxed" style="color: var(--coffee-dark);">"A hidden gem with delicious food and a warm, inviting ambiance."</p>
+                    <p class="text-sm font-semibold" style="color: var(--coffee-light);">— Ananya K.</p>
+                </div>
+                <div class="card-hover bg-cream p-8 rounded-2xl fade-in" style="transition-delay: 0.3s;">
+                    <div class="star-rating mb-4">★★★★★</div>
+                    <p class="text-base mb-4 leading-relaxed" style="color: var(--coffee-dark);">"Perfect spot for late-night hangouts and quality time with friends."</p>
+                    <p class="text-sm font-semibold" style="color: var(--coffee-light);">— Vikram T.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Experience Section -->
+    <section class="py-20 px-6" style="background: var(--cream);">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="section-title">The Complete Experience</h2>
+                <p class="section-subtitle">Coffee, food, and ambience that keeps you coming back</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-10 rounded-2xl text-center fade-in">
+                    <div class="text-6xl mb-6">☕</div>
+                    <h3 class="text-2xl font-bold mb-6" style="color: var(--coffee-dark);">Coffee</h3>
+                    <ul class="space-y-3 text-left">
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Cappuccino</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Salted caramel coffee</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Vietnamese coffee</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Hot chocolate</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-hover bg-white p-10 rounded-2xl text-center fade-in" style="transition-delay: 0.1s;">
+                    <div class="text-6xl mb-6">🍝</div>
+                    <h3 class="text-2xl font-bold mb-6" style="color: var(--coffee-dark);">Food</h3>
+                    <ul class="space-y-3 text-left">
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Alfredo pasta</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Chicken & paneer rice bowls</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Burgers, pizza, sandwiches</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Maggi, fries, snacks</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-hover bg-white p-10 rounded-2xl text-center fade-in" style="transition-delay: 0.2s;">
+                    <div class="text-6xl mb-6">✨</div>
+                    <h3 class="text-2xl font-bold mb-6" style="color: var(--coffee-dark);">Ambience</h3>
+                    <ul class="space-y-3 text-left">
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Cozy, calm, aesthetic</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Indoor + outdoor seating</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Board games available</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-gold text-xl">•</span>
+                            <span style="color: var(--coffee-light);">Great for work + hangouts</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Menu Section -->
+    <section class="py-20 px-6 bg-white" id="menu">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="section-title">Customer Favorites</h2>
+                <p class="section-subtitle">The dishes and drinks everyone loves</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="menu-card fade-in">
+                    <span class="badge">Customer Favorite</span>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--coffee-dark);">Chicken Tikka Rice Bowl</h3>
+                    <p class="text-sm" style="color: var(--coffee-light);">Perfectly spiced chicken tikka served over fragrant rice</p>
+                </div>
+                <div class="menu-card fade-in" style="transition-delay: 0.1s;">
+                    <span class="badge">Must Try</span>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--coffee-dark);">Grill Chicken Bowl</h3>
+                    <p class="text-sm" style="color: var(--coffee-light);">Juicy grilled chicken with fresh vegetables and rice</p>
+                </div>
+                <div class="menu-card fade-in" style="transition-delay: 0.2s;">
+                    <span class="badge">Customer Favorite</span>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--coffee-dark);">Alfredo Pasta</h3>
+                    <p class="text-sm" style="color: var(--coffee-light);">Creamy, rich, and absolutely delicious</p>
+                </div>
+                <div class="menu-card fade-in" style="transition-delay: 0.3s;">
+                    <span class="badge">Must Try</span>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--coffee-dark);">Hot Chocolate</h3>
+                    <p class="text-sm" style="color: var(--coffee-light);">Rich, velvety, and perfectly indulgent</p>
+                </div>
+                <div class="menu-card fade-in" style="transition-delay: 0.4s;">
+                    <span class="badge">Customer Favorite</span>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--coffee-dark);">Cold Coffee</h3>
+                    <p class="text-sm" style="color: var(--coffee-light);">Smooth, refreshing, and perfectly balanced</p>
+                </div>
+                <div class="menu-card fade-in" style="transition-delay: 0.5s;">
+                    <span class="badge">Must Try</span>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--coffee-dark);">Oreo Shake</h3>
+                    <p class="text-sm" style="color: var(--coffee-light);">Thick, creamy, and loaded with Oreo goodness</p>
+                </div>
+            </div>
+            <div class="text-center mt-12 fade-in">
+                <div class="menu-card inline-block">
+                    <span class="badge">Snack Favorite</span>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--coffee-dark);">Peri Peri Fries</h3>
+                    <p class="text-sm" style="color: var(--coffee-light);">Crispy fries with the perfect kick of spice</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why People Love Us Section -->
+    <section class="py-20 px-6" style="background: var(--cream);">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="section-title">Why People Love Us</h2>
+                <p class="section-subtitle">More than just a café — it's an experience</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex items-start gap-4 fade-in">
+                    <span class="checkmark">✓</span>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-1" style="color: var(--coffee-dark);">Warm and cozy ambiance</h4>
+                        <p class="text-sm" style="color: var(--coffee-light);">A space that feels like home</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 fade-in" style="transition-delay: 0.1s;">
+                    <span class="checkmark">✓</span>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-1" style="color: var(--coffee-dark);">Friendly and attentive staff</h4>
+                        <p class="text-sm" style="color: var(--coffee-light);">Service with a genuine smile</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 fade-in" style="transition-delay: 0.2s;">
+                    <span class="checkmark">✓</span>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-1" style="color: var(--coffee-dark);">Beautiful food presentation</h4>
+                        <p class="text-sm" style="color: var(--coffee-light);">Instagram-worthy every time</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 fade-in" style="transition-delay: 0.3s;">
+                    <span class="checkmark">✓</span>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-1" style="color: var(--coffee-dark);">Wide and diverse menu</h4>
+                        <p class="text-sm" style="color: var(--coffee-light);">Something for everyone</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 fade-in" style="transition-delay: 0.4s;">
+                    <span class="checkmark">✓</span>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-1" style="color: var(--coffee-dark);">Open till late night</h4>
+                        <p class="text-sm" style="color: var(--coffee-light);">Your go-to spot until 3 AM</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 fade-in" style="transition-delay: 0.5s;">
+                    <span class="checkmark">✓</span>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-1" style="color: var(--coffee-dark);">Perfect for work, dates, and friends</h4>
+                        <p class="text-sm" style="color: var(--coffee-light);">Versatile space for any occasion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Story Section -->
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <div class="text-6xl mb-8">🌟</div>
+            <p class="text-2xl leading-relaxed font-light" style="color: var(--coffee-dark);">Whether you're catching up with friends, working on your laptop, or enjoying a quiet cup of coffee, <span class="font-semibold">Ministry of Coffee Affairs</span> gives you a space that feels just right.</p>
+        </div>
+    </section>
+
+    <!-- Service Details Section -->
+    <section class="py-20 px-6" style="background: var(--cream);">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="section-title">What We Offer</h2>
+                <p class="section-subtitle">Everything you need for the perfect visit</p>
+            </div>
+            <div class="grid md:grid-cols-5 gap-6">
+                <div class="card-hover bg-white p-8 rounded-2xl text-center fade-in">
+                    <div class="text-4xl mb-4">🍽️</div>
+                    <h4 class="font-semibold text-lg" style="color: var(--coffee-dark);">Dine-in</h4>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-2xl text-center fade-in" style="transition-delay: 0.1s;">
+                    <div class="text-4xl mb-4">🌙</div>
+                    <h4 class="font-semibold text-lg" style="color: var(--coffee-dark);">Late-night café</h4>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-2xl text-center fade-in" style="transition-delay: 0.2s;">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h4 class="font-semibold text-lg" style="color: var(--coffee-dark);">Work-friendly</h4>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-2xl text-center fade-in" style="transition-delay: 0.3s;">
+                    <div class="text-4xl mb-4">👥</div>
+                    <h4 class="font-semibold text-lg" style="color: var(--coffee-dark);">Hangout spot</h4>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-2xl text-center fade-in" style="transition-delay: 0.4s;">
+                    <div class="text-4xl mb-4">🎲</div>
+                    <h4 class="font-semibold text-lg" style="color: var(--coffee-dark);">Group-friendly</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="section-title">A Glimpse Inside</h2>
+                <p class="section-subtitle">Experience the vibe before you visit</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="gallery-item fade-in">
+                    <span>☕ Artisan Coffee</span>
+                </div>
+                <div class="gallery-item fade-in" style="transition-delay: 0.1s;">
+                    <span>🍝 Delicious Food</span>
+                </div>
+                <div class="gallery-item fade-in" style="transition-delay: 0.2s;">
+                    <span>✨ Cozy Interior</span>
+                </div>
+                <div class="gallery-item fade-in" style="transition-delay: 0.3s;">
+                    <span>🌿 Outdoor Seating</span>
+                </div>
+                <div class="gallery-item fade-in" style="transition-delay: 0.4s;">
+                    <span>🎨 Aesthetic Vibes</span>
+                </div>
+                <div class="gallery-item fade-in" style="transition-delay: 0.5s;">
+                    <span>🌙 Late Night Ambience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="py-20 px-6" style="background: var(--cream);" id="location">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="section-title">Find Us in Madhapur</h2>
+                <p class="section-subtitle">Your new favorite café is waiting</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="map-placeholder">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">📍</div>
+                            <p class="text-xl font-semibold" style="color: var(--coffee-dark);">Madhapur, Hyderabad</p>
+                            <p class="text-sm mt-2" style="color: var(--coffee-light);">Interactive map placeholder</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in" style="transition-delay: 0.1s;">
+                    <div class="bg-white p-10 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6" style="color: var(--coffee-dark);">Visit Us Today</h3>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-4">
+                                <span class="text-2xl">📍</span>
+                                <div>
+                                    <p class="font-semibold" style="color: var(--coffee-dark);">Location</p>
+                                    <p class="text-sm" style="color: var(--coffee-light);">Madhapur, Hyderabad</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="text-2xl">🕐</span>
+                                <div>
+                                    <p class="font-semibold" style="color: var(--coffee-dark);">Hours</p>
+                                    <p class="text-sm" style="color: var(--coffee-light);">Open till 3 AM</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="text-2xl">☕</span>
+                                <div>
+                                    <p class="font-semibold" style="color: var(--coffee-dark);">Experience</p>
+                                    <p class="text-sm" style="color: var(--coffee-light);">Late-night café & hangout spot</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-lg mb-6 italic" style="color: var(--coffee-light);">Drop by today — your new favorite café is waiting</p>
+                        <a href="https://maps.google.com" target="_blank" class="btn-primary block text-center">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6" style="color: var(--coffee-dark);">Great Coffee. Great Food. Great Vibes.</h2>
+            <p class="text-xl mb-12" style="color: var(--coffee-light);">Experience the perfect blend of comfort and quality</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://maps.google.com" target="_blank" class="btn-primary">Get Directions</a>
+                <a href="#menu" class="btn-secondary">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6" style="background: var(--coffee-dark); color: white;">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">☕</span>
+                        <span class="font-bold text-xl">Ministry of Coffee Affairs</span>
+                    </div>
+                    <p class="text-white/80 text-sm">Your new favorite coffee spot in Madhapur</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2 text-sm">
+                        <a href="#menu" class="block text-white/80 hover:text-white transition-colors">Menu</a>
+                        <a href="#reviews" class="block text-white/80 hover:text-white transition-colors">Reviews</a>
+                        <a href="#location" class="block text-white/80 hover:text-white transition-colors">Location</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Hours</h4>
+                    <p class="text-white/80 text-sm">Open till 3 AM</p>
+                    <p class="text-white/80 text-sm mt-2">Perfect for late-night hangouts</p>
+                </div>
+            </div>
+            <div class="border-t border-white/20 pt-8 text-center">
+                <a href="https://kuse.ai" target="_blank" class="kuse-branding" style="color: white;">
+                    <span>made with</span>
+                    <svg viewBox="0,0,160,44" xmlns="http://www.w3.org/2000/svg"><path d="m.01,20.65C-.43,8.25,9.3-2.03,22.04.34,34.78,2.72,43.29,8.32,43.29,22.9s-8.66,19.01-22.03,20.3C7.9,44.5.46,33.05.01,20.65z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m146.76,7.94c8.07,0,13.24,6.15,13.24,14.58v1.39h-20.75c.45,4.05,3.51,7.37,8.57,7.37,2.62,0,5.73-1.05,7.62-2.94l2.67,3.83c-2.67,2.55-6.62,3.88-10.9,3.88-8.07,0-14.08-5.6-14.08-14.08,0-7.76,5.67-14.02,13.63-14.02zm0,4.77c-5.01,0-7.29,3.83-7.57,7.1h15.13c-.11-3.16-2.28-7.1-7.57-7.1z" fill="currentColor"/><path d="m86.64,24.49c0,4.15,2.39,6.84,6.84,6.84,4.4,0,6.84-2.69,6.84-6.84V8.55h5.37v16.33c0,6.7-4.06,11.14-12.21,11.14-8.21,0-12.21-4.5-12.21-11.09V8.55h5.37v15.94zm32.99-16.55c4.49,0,8.06,1.47,10.6,3.86l-2.59,3.81c-2.05-2-5.28-3.08-8.06-3.08-2.88,0-4.84,1.37-4.84,3.32,0,1.91,2.64,2.54,5.81,3.27,4.59,1.08,10.26,2.4,10.26,8.46,0,4.94-3.76,8.41-11.14,8.41-4.98,0-8.94-1.76-11.24-4.11l2.54-4.11c1.86,1.91,5.18,3.67,8.84,3.67,3.91,0,5.57-1.66,5.57-3.62,0-2.3-2.88-2.98-6.21-3.76-4.54-1.08-9.87-2.3-9.87-8.06,0-4.5,4.2-8.06,10.31-8.06zM60.79,20.82,71.44,8.55h6.5L66.46,21.26,78.82,35.44h-6.5l-9.28-11.1-2.25,2.49v8.6h-5.33V8.55h5.33v12.27z" fill="currentColor"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA Bar -->
+    <div class="sticky-cta" id="stickyCta">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="text-white">
+                <p class="font-semibold text-sm md:text-base">Ready for great coffee?</p>
+                <p class="text-xs md:text-sm text-white/80">Visit us in Madhapur today</p>
+            </div>
+            <a href="#location" class="btn-primary" style="background: white; color: var(--coffee-dark); border-color: white; padding: 10px 24px; font-size: 14px;">Get Directions</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.kuse.ai/sdk.prd.js"></script>
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: `0px 0px -50px 0px`
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add(`visible`);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(`.fade-in`).forEach(el => {
+            observer.observe(el);
+        });
+
+        // Sticky CTA Bar
+        const stickyCta = document.getElementById(`stickyCta`);
+        let lastScroll = 0;
+
+        window.addEventListener(`scroll`, () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 800) {
+                stickyCta.classList.add(`show`);
+            } else {
+                stickyCta.classList.remove(`show`);
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById(`mobileMenuBtn`);
+        const closeMobileMenu = document.getElementById(`closeMobileMenu`);
+        const mobileMenu = document.getElementById(`mobileMenu`);
+
+        mobileMenuBtn.addEventListener(`click`, () => {
+            mobileMenu.classList.remove(`hidden`);
+        });
+
+        closeMobileMenu.addEventListener(`click`, () => {
+            mobileMenu.classList.add(`hidden`);
+        });
+
+        mobileMenu.addEventListener(`click`, (e) => {
+            if (e.target === mobileMenu) {
+                mobileMenu.classList.add(`hidden`);
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll(`#mobileMenu a`).forEach(link => {
+            link.addEventListener(`click`, () => {
+                mobileMenu.classList.add(`hidden`);
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll(`a[href^="#"]`).forEach(anchor => {
+            anchor.addEventListener(`click`, function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute(`href`));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: `smooth`,
+                        block: `start`
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById(`navbar`);
+        window.addEventListener(`scroll`, () => {
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = `0 4px 20px rgba(111, 78, 55, 0.1)`;
+            } else {
+                navbar.style.boxShadow = `none`;
+            }
+        });
+
+        // Kuse branding click handler
+        document.querySelector(`.kuse-branding`).addEventListener(`click`, (e) => {
+            e.preventDefault();
+            window.open(`https://kuse.ai`, `_blank`);
+        });
+    </script>
+</body>
+</html>
